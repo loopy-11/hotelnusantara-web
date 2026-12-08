@@ -167,83 +167,62 @@
         <h2 class="section-title display-6">Tipe Kamar & Tarif</h2>
         <p class="section-sub">Pilih kamar yang sesuai dengan kebutuhan Anda. Semua tarif sudah termasuk sarapan dan belum termasuk pajak 10%.</p>
       </div>
-      <div class="row g-4">
-        <!-- Deluxe -->
-        <div class="col-md-6 col-lg-3">
-          <div class="card card-room h-100 shadow-sm">
-            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=700&q=80" class="card-img-top" alt="Deluxe Room" loading="lazy">
-            <div class="card-body d-flex flex-column p-3">
-              <h5 class="card-title mb-1">Deluxe Room</h5>
-              <small class="text-muted">32 m² · 2 tamu</small>
-              <ul class="feature-list my-3">
-                <li><i class="bi bi-check2"></i>Kasur King/Queen</li>
-                <li><i class="bi bi-check2"></i>AC & TV 42"</li>
-                <li><i class="bi bi-check2"></i>Wi-Fi cepat</li>
-                <li><i class="bi bi-check2"></i>Kamar mandi modern</li>
-              </ul>
-              <div class="mt-auto">
-                <div class="price mb-2">Rp450.000 <small>/malam</small></div>
-                <button class="btn btn-gold w-100 btn-sm" onclick="bookKamar('Deluxe Room')"><i class="bi bi-calendar-check me-1"></i>Booking</button>
-              </div>
-            </div>
-          </div>
+      <div class="row g-4" id="daftarKamar">
+        <div class="col-12 text-center py-5 text-muted">
+          <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Memuat data kamar...
         </div>
-        <!-- Premium -->
-        <div class="col-md-6 col-lg-3">
-          <div class="card card-room h-100 shadow-sm">
-            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=700&q=80" class="card-img-top" alt="Premium Room" loading="lazy">
-            <div class="card-body d-flex flex-column p-3">
-              <h5 class="card-title mb-1">Premium Room</h5>
-              <small class="text-muted">38 m² · 2 tamu</small>
-              <ul class="feature-list my-3">
-                <li><i class="bi bi-check2"></i>Pemandangan kota</li>
-                <li><i class="bi bi-check2"></i>Meja kerja</li>
-                <li><i class="bi bi-check2"></i>Mini bar</li>
-                <li><i class="bi bi-check2"></i>Sarapan untuk 2</li>
-              </ul>
-              <div class="mt-auto">
-                <div class="price mb-2">Rp650.000 <small>/malam</small></div>
-                <button class="btn btn-gold w-100 btn-sm" onclick="bookKamar('Premium Room')"><i class="bi bi-calendar-check me-1"></i>Booking</button>
-              </div>
+      </div>
+
+      <!-- Kalkulator booking -->
+      <div id="kalkulator" class="mt-5 pt-3" style="scroll-margin-top:90px;">
+        <div class="row justify-content-center">
+          <div class="col-lg-9 col-xl-8">
+            <div class="text-center mb-4">
+              <span class="eyebrow">Kalkulator Booking</span>
+              <h3 class="section-title h2 mt-1 mb-2">Hitung Estimasi Biaya</h3>
+              <p class="text-muted mb-0">Pilih tipe kamar dan jumlah malam, total biaya akan muncul otomatis.</p>
             </div>
-          </div>
-        </div>
-        <!-- Family -->
-        <div class="col-md-6 col-lg-3">
-          <div class="card card-room h-100 shadow-sm">
-            <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=700&q=80" class="card-img-top" alt="Family Room" loading="lazy">
-            <div class="card-body d-flex flex-column p-3">
-              <h5 class="card-title mb-1">Family Room</h5>
-              <small class="text-muted">45 m² · 4 tamu</small>
-              <ul class="feature-list my-3">
-                <li><i class="bi bi-check2"></i>2 kasur besar</li>
-                <li><i class="bi bi-check2"></i>Ruang keluarga</li>
-                <li><i class="bi bi-check2"></i>Akses kolam renang</li>
-                <li><i class="bi bi-check2"></i>Sarapan untuk 4</li>
-              </ul>
-              <div class="mt-auto">
-                <div class="price mb-2">Rp850.000 <small>/malam</small></div>
-                <button class="btn btn-gold w-100 btn-sm" onclick="bookKamar('Family Room')"><i class="bi bi-calendar-check me-1"></i>Booking</button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- Suite -->
-        <div class="col-md-6 col-lg-3">
-          <div class="card card-room h-100 shadow-sm">
-            <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=700&q=80" class="card-img-top" alt="Executive Suite" loading="lazy">
-            <div class="card-body d-flex flex-column p-3">
-              <h5 class="card-title mb-1">Executive Suite</h5>
-              <small class="text-muted">65 m² · 2 tamu</small>
-              <ul class="feature-list my-3">
-                <li><i class="bi bi-check2"></i>Ruang tamu terpisah</li>
-                <li><i class="bi bi-check2"></i>Bathtub & jacuzzi</li>
-                <li><i class="bi bi-check2"></i>Lounge akses</li>
-                <li><i class="bi bi-check2"></i>Layanan butler</li>
-              </ul>
-              <div class="mt-auto">
-                <div class="price mb-2">Rp1.200.000 <small>/malam</small></div>
-                <button class="btn btn-gold w-100 btn-sm" onclick="bookKamar('Executive Suite')"><i class="bi bi-calendar-check me-1"></i>Booking</button>
+            <div class="card border-0 shadow-sm rounded-3">
+              <div class="card-body p-4 p-md-5">
+                <div class="row g-3">
+                  <div class="col-md-7">
+                    <label for="kalkulatorKamar" class="form-label">Pilihan Kamar</label>
+                    <select class="form-select" id="kalkulatorKamar" disabled>
+                      <option value="" selected disabled>Memuat tipe kamar...</option>
+                    </select>
+                  </div>
+                  <div class="col-md-5">
+                    <label for="kalkulatorMalam" class="form-label">Durasi (malam)</label>
+                    <input type="number" class="form-control" id="kalkulatorMalam" value="1" min="1" max="30" step="1" inputmode="numeric">
+                  </div>
+                </div>
+
+                <div class="bg-cream rounded-3 p-3 p-md-4 mt-4">
+                  <div class="d-flex justify-content-between small mb-2">
+                    <span class="text-muted">Harga per malam</span>
+                    <span class="fw-semibold" id="hasilPerMalam">—</span>
+                  </div>
+                  <div class="d-flex justify-content-between small mb-2">
+                    <span class="text-muted">Durasi</span>
+                    <span class="fw-semibold" id="hasilDurasi">1 malam</span>
+                  </div>
+                  <div class="d-flex justify-content-between small mb-2">
+                    <span class="text-muted">Subtotal</span>
+                    <span class="fw-semibold" id="hasilSubtotal">—</span>
+                  </div>
+                  <div class="d-flex justify-content-between small mb-3">
+                    <span class="text-muted">Pajak &amp; layanan (10%)</span>
+                    <span class="fw-semibold" id="hasilPajak">—</span>
+                  </div>
+                  <hr class="my-0">
+                  <div class="d-flex justify-content-between align-items-center mt-3" role="status" aria-live="polite">
+                    <span class="fw-semibold">Total Biaya</span>
+                    <span class="price h3 mb-0" id="hasilTotal">—</span>
+                  </div>
+                </div>
+
+                <button type="button" class="btn btn-gold w-100 mt-4" id="kalkulatorPesan" disabled><i class="bi bi-calendar-check me-2"></i>Pesan Kamar Ini</button>
+                <p class="small text-muted text-center mb-0 mt-3">Estimasi sudah termasuk pajak &amp; layanan 10%. Total final dikonfirmasi saat reservasi.</p>
               </div>
             </div>
           </div>
@@ -281,42 +260,9 @@
         <h2 class="section-title display-6">Promo & Paket</h2>
         <p class="section-sub">Nikmati harga terbaik dengan paket pilihan kami. Syarat dan ketentuan berlaku.</p>
       </div>
-      <div class="row g-4">
-        <div class="col-md-4">
-          <div class="card card-promo h-100 shadow-sm border-top border-4 border-warning">
-            <div class="card-body p-4">
-              <span class="badge bg-warning text-dark mb-3">Terpopuler</span>
-              <h5 class="fw-bold">Staycation Package</h5>
-              <p class="text-muted small">Menginap 1 malam + sarapan untuk 2 orang + late check-out. Sempurna untuk quality time bersama keluarga.</p>
-              <div class="price h4">Rp520.000 <small>/malam</small></div>
-              <small class="text-muted d-block mb-3">Berlaku s.d. 31 Des 2026 · Min. 2 malam</small>
-              <button class="btn btn-outline-gold btn-sm w-100" onclick="bookKamar('Deluxe Room')">Pesan Paket</button>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card card-promo h-100 shadow-sm border-top border-4 border-warning">
-            <div class="card-body p-4">
-              <span class="badge bg-warning text-dark mb-3">Liburan</span>
-              <h5 class="fw-bold">Long Weekend Deal</h5>
-              <p class="text-muted small">Diskon 25% untuk menginap Jumat–Minggu, termasuk sarapan dan akses kolam renang sepuasnya.</p>
-              <div class="price h4">Rp590.000 <small>/malam</small></div>
-              <small class="text-muted d-block mb-3">Berlaku setiap Jumat–Minggu</small>
-              <button class="btn btn-outline-gold btn-sm w-100" onclick="bookKamar('Premium Room')">Pesan Paket</button>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card card-promo h-100 shadow-sm border-top border-4 border-warning">
-            <div class="card-body p-4">
-              <span class="badge bg-warning text-dark mb-3">Bisnis</span>
-              <h5 class="fw-bold">Corporate Rate</h5>
-              <p class="text-muted small">Harga khusus perusahaan dengan fasilitas meeting room, invoice bulanan, dan prioritas check-in.</p>
-              <div class="price h4">Rp400.000 <small>/malam</small></div>
-              <small class="text-muted d-block mb-3">Min. 10 kamar · Kontrak 6 bulan</small>
-              <button class="btn btn-outline-gold btn-sm w-100" onclick="scrollToReservasi()">Hubungi Kami</button>
-            </div>
-          </div>
+      <div class="row g-4" id="daftarPromo">
+        <div class="col-12 text-center py-5 text-muted">
+          <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Memuat promo...
         </div>
       </div>
     </div>
@@ -451,12 +397,8 @@
               </div>
               <div class="col-md-6">
                 <label for="tipeKamar" class="form-label">Tipe Kamar <span class="text-danger">*</span></label>
-                <select class="form-select" id="tipeKamar" required>
-                  <option value="" selected disabled>Pilih tipe kamar</option>
-                  <option>Deluxe Room</option>
-                  <option>Premium Room</option>
-                  <option>Family Room</option>
-                  <option>Executive Suite</option>
+                <select class="form-select" id="tipeKamar" required disabled>
+                  <option value="" selected disabled>Memuat tipe kamar...</option>
                 </select>
                 <div class="invalid-feedback">Silakan pilih tipe kamar.</div>
               </div>
@@ -489,10 +431,13 @@
                   <div class="invalid-feedback">Anda harus menyetujui kebijakan privasi.</div>
                 </div>
               </div>
-              <div class="col-12 d-grid">
-                <button type="submit" class="btn btn-gold btn-lg"><i class="bi bi-whatsapp me-2"></i>Kirim Reservasi via WhatsApp</button>
+              <div class="col-12">
+                <div id="bookingAlert" class="alert d-none mb-0" role="alert"></div>
               </div>
-              <p class="small text-muted text-center mb-0 mt-2">Data Anda hanya digunakan untuk keperluan reservasi dan tidak dibagikan ke pihak ketiga.</p>
+              <div class="col-12 d-grid">
+                <button type="submit" id="btnKirimReservasi" class="btn btn-gold btn-lg"><i class="bi bi-send me-2"></i>Kirim Reservasi</button>
+              </div>
+              <p class="small text-muted text-center mb-0 mt-2">Data reservasi Anda disimpan aman dan hanya digunakan untuk keperluan pemesanan.</p>
             </div>
           </form>
         </div>
@@ -501,7 +446,7 @@
   </section>
 
   <!-- ================= 12. KONTAK & FOOTER ================= -->
-  <footer id="kontak" class="footer bg-navy text-white pt-5 pb-3">
+  <footer id="kontak-hotel" class="footer bg-navy text-white pt-5 pb-3">
     <div class="container">
       <div class="row g-4">
         <div class="col-md-4">
@@ -528,6 +473,7 @@
           <ul class="list-unstyled small">
             <li class="mb-1"><a href="#tentang">Tentang Hotel</a></li>
             <li class="mb-1"><a href="#kamar">Tipe Kamar</a></li>
+            <li class="mb-1"><a href="#kalkulator">Kalkulator Biaya</a></li>
             <li class="mb-1"><a href="#fasilitas">Fasilitas</a></li>
             <li class="mb-1"><a href="#promo">Promo & Paket</a></li>
             <li class="mb-1"><a href="#faq">FAQ</a></li>
@@ -549,11 +495,19 @@
   <!-- Bootstrap 5 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 
+  <!-- Firebase (compat SDK) + konfigurasi + modul booking -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="booking.js"></script>
+
   <script>
     // ======== Konfigurasi ========
     const NOMOR_WA = '6281234567890'; // Ganti dengan nomor WhatsApp resmi hotel (format: 62xxx)
 
     const form = document.getElementById('reservationForm');
+    const bookingAlert = document.getElementById('bookingAlert');
+    const btnKirim = document.getElementById('btnKirimReservasi');
     const checkinEl = document.getElementById('checkin');
     const checkoutEl = document.getElementById('checkout');
     const fields = Array.from(form.querySelectorAll('.form-control, .form-select, .form-check-input'));
@@ -619,10 +573,94 @@
 
     function bookKamar(tipe) {
       const select = document.getElementById('tipeKamar');
-      select.value = tipe;
+      const adaOpsi = Array.from(select.options).some(o => o.value === tipe);
+      if (adaOpsi) select.value = tipe;
       scrollToReservasi();
       setTimeout(() => select.focus(), 600);
     }
+
+    // ======== Feedback form booking ========
+    const teksTombolKirim = btnKirim ? btnKirim.innerHTML : '';
+
+    function pesanGagalSimpan(err) {
+      const code = (err && err.code) || '';
+      if (code === 'permission-denied') return 'Akses database ditolak. Pastikan Firestore Rules sudah dipasang (lihat firestore.rules).';
+      if (code === 'unavailable') return 'Tidak dapat terhubung ke server. Periksa koneksi internet Anda.';
+      if (code === 'firebase/not-configured') return 'Firebase belum dikonfigurasi. Hubungi pengelola situs.';
+      if (code === 'booking/invalid-date') return 'Tanggal check-out harus setelah check-in.';
+      if (code === 'booking/unknown-room') return 'Harga kamar belum tersedia. Muat ulang halaman lalu pilih kamar kembali.';
+      return (err && err.message) ? err.message : 'Silakan coba lagi.';
+    }
+
+    function tampilkanPesanBooking(tipe, teks, linkWa) {
+      bookingAlert.className = 'alert alert-' + tipe + ' mb-0';
+      bookingAlert.textContent = teks;
+      if (linkWa) {
+        const tautan = document.createElement('a');
+        tautan.href = linkWa;
+        tautan.target = '_blank';
+        tautan.rel = 'noopener';
+        tautan.className = 'alert-link ms-1';
+        tautan.textContent = 'Konfirmasi via WhatsApp';
+        bookingAlert.appendChild(document.createTextNode(' '));
+        bookingAlert.appendChild(tautan);
+      }
+      bookingAlert.classList.remove('d-none');
+    }
+
+    function setLoadingKirim(aktif) {
+      btnKirim.disabled = aktif;
+      btnKirim.innerHTML = aktif
+        ? '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Menyimpan...'
+        : teksTombolKirim;
+    }
+
+    // ======== Kalkulator booking ========
+    const kalkulatorKamar = document.getElementById('kalkulatorKamar');
+    const kalkulatorMalam = document.getElementById('kalkulatorMalam');
+    const MAKS_MALAM = 30;
+
+    function formatRupiah(angka) {
+      return 'Rp' + angka.toLocaleString('id-ID');
+    }
+
+    function batasiMalam(nilai) {
+      const n = parseInt(nilai, 10);
+      if (!Number.isFinite(n) || n < 1) return 1;
+      return Math.min(n, MAKS_MALAM);
+    }
+
+    function hitungBiaya() {
+      const opsi = kalkulatorKamar.selectedOptions[0];
+      const harga = opsi ? (Number(opsi.dataset.harga) || 0) : 0;
+      const malam = batasiMalam(kalkulatorMalam.value);
+
+      if (!harga) {
+        ['hasilPerMalam', 'hasilDurasi', 'hasilSubtotal', 'hasilPajak', 'hasilTotal'].forEach(id => {
+          document.getElementById(id).textContent = '—';
+        });
+        return;
+      }
+
+      const subtotal = harga * malam;
+      const pajak = Math.round(subtotal * 0.1);
+
+      document.getElementById('hasilPerMalam').textContent = formatRupiah(harga);
+      document.getElementById('hasilDurasi').textContent = malam + ' malam';
+      document.getElementById('hasilSubtotal').textContent = formatRupiah(subtotal);
+      document.getElementById('hasilPajak').textContent = formatRupiah(pajak);
+      document.getElementById('hasilTotal').textContent = formatRupiah(subtotal + pajak);
+    }
+
+    kalkulatorKamar.addEventListener('change', hitungBiaya);
+    kalkulatorMalam.addEventListener('input', hitungBiaya);
+    kalkulatorMalam.addEventListener('change', function () {
+      this.value = batasiMalam(this.value);
+      hitungBiaya();
+    });
+    document.getElementById('kalkulatorPesan').addEventListener('click', () => bookKamar(kalkulatorKamar.value));
+    document.addEventListener('gn:kamar-dimuat', hitungBiaya);
+    hitungBiaya();
 
     // check-out harus setelah check-in (min = hari berikutnya)
     checkinEl.addEventListener('change', function () {
@@ -647,13 +685,15 @@
       });
     });
 
-    // ======== Form reservasi + WhatsApp dinamis ========
-    document.getElementById('reservationForm').addEventListener('submit', function (e) {
+    // ======== Form reservasi → Firestore + WhatsApp ========
+    document.getElementById('reservationForm').addEventListener('submit', async function (e) {
       e.preventDefault();
+      const formReservasi = this;
 
       // Bersihkan error lama sebelum validasi ulang
       fields.forEach(bersihkanValidasi);
-      this.classList.remove('was-validated');
+      formReservasi.classList.remove('was-validated');
+      bookingAlert.classList.add('d-none');
 
       // Aturan khusus: check-out harus setelah check-in
       const ci = checkinEl.value;
@@ -662,7 +702,7 @@
         checkoutEl.setCustomValidity('Tanggal check-out harus setelah tanggal check-in.');
       }
 
-      if (!this.checkValidity()) {
+      if (!formReservasi.checkValidity()) {
         // Tampilkan pesan sesuai penyebab sebenarnya (kosong / format / sebelum minimum)
         fields.forEach(el => {
           if (!el.validity.valid) {
@@ -670,8 +710,8 @@
             if (fb) fb.textContent = pesanValidasi(el);
           }
         });
-        this.classList.add('was-validated');
-        const firstInvalid = this.querySelector(':invalid');
+        formReservasi.classList.add('was-validated');
+        const firstInvalid = formReservasi.querySelector(':invalid');
         if (firstInvalid) firstInvalid.focus();
         return;
       }
@@ -701,10 +741,39 @@
         `👥 *Jumlah Tamu:* ${encodeURIComponent(data.tamu)}` +
         (data.permintaan ? `%0A📝 *Permintaan:* ${encodeURIComponent(data.permintaan)}` : '') +
         `%0A%0AMohon konfirmasi ketersediaan dan total harganya. Terima kasih.`;
+      const waLink = `https://wa.me/${NOMOR_WA}?text=${pesan}`;
 
-      window.open(`https://wa.me/${NOMOR_WA}?text=${pesan}`, '_blank', 'noopener');
+      if (!window.GNBooking) {
+        tampilkanPesanBooking('danger', 'Layanan pemesanan belum siap. Periksa koneksi internet lalu muat ulang halaman.');
+        return;
+      }
+
+      setLoadingKirim(true);
+      try {
+        // Simpan ke koleksi "bookings" di Firestore
+        const hasil = await window.GNBooking.simpan(data);
+
+        tampilkanPesanBooking(
+          'success',
+          `Reservasi atas nama ${data.nama} berhasil dikirim (Ref: ${hasil.id}). Tim kami akan mengonfirmasi ketersediaan kamar Anda.`,
+          waLink
+        );
+
+        formReservasi.reset();
+        fields.forEach(bersihkanValidasi);
+        checkoutEl.min = today;
+        bookingAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (err) {
+        console.error('[Booking] Gagal menyimpan:', err);
+        tampilkanPesanBooking('danger', 'Reservasi gagal dikirim. ' + pesanGagalSimpan(err));
+      } finally {
+        setLoadingKirim(false);
+      }
     });
 
   </script>
+
+  <!-- Konten dinamis dari Firestore (kamar & promo) -->
+  <script src="landing-content.js"></script>
 </body>
 </html>

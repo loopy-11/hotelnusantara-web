@@ -1,1 +1,57 @@
-.vercel
+# ============================================================
+# .gitignore — Hotel Grand Nusantara
+# ============================================================
+
+# Vercel (berisi ID project lokal, tidak perlu di-commit)
+.vercel/
+
+# Dependensi (jika nanti ada proses build)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# File rahasia / environment
+.env
+.env.*
+!.env.example
+.env.local
+.env.*.local
+
+# Kredensial Firebase Admin / service account
+serviceAccountKey*.json
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
+
+# Folder & log Firebase CLI
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+database-debug.log
+ui-debug.log
+
+# Kunci / sertifikat
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Log umum
+*.log
+
+# File sistem operasi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# File sementara
+*.tmp
+*.bak

@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Admin Panel Hotel Grand Nusantara — kelola data pemesanan tamu.">
+  <title>Admin Panel | Hotel Grand Nusantara</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    :root{
+      --gn-navy:#14213d;
+      --gn-navy-2:#1d3256;
+      --gn-gold:#c8a45c;
+      --gn-gold-2:#e3c179;
+      --gn-cream:#faf7f0;
+      --gn-muted:#6b7280;
+    }
+    body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#243044;background:#fff;}
+    .brand-mark{color:var(--gn-gold);font-size:1.6rem;vertical-align:middle;margin-right:.35rem;}
+    .btn-gold{background:var(--gn-gold);border-color:var(--gn-gold);color:#1a2233;font-weight:600;}
+    .btn-gold:hover,.btn-gold:focus{background:var(--gn-gold-2);border-color:var(--gn-gold-2);color:#1a2233;}
+    .btn-outline-gold{border-color:var(--gn-gold);color:var(--gn-gold);font-weight:600;}
+    .btn-outline-gold:hover{background:var(--gn-gold);color:#1a2233;}
+    .text-gold{color:var(--gn-gold)!important;}
+    .bg-navy{background:var(--gn-navy)!important;}
+    .bg-cream{background:var(--gn-cream)!important;}
+    .eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:.78rem;font-weight:700;color:var(--gn-gold);}
+    .section-title{font-weight:700;color:var(--gn-navy);}
+    .badge-admin{background:var(--gn-gold);color:#1a2233;font-weight:600;vertical-align:middle;}
+    .form-label{font-weight:600;color:var(--gn-navy);}
+    .form-control:focus,.form-select:focus{border-color:var(--gn-gold);box-shadow:0 0 0 .2rem rgba(200,164,92,.25);}
+    .invalid-feedback{font-size:.85rem;}
+
+    /* ===== Halaman Login ===== */
+    .auth-wrap{
+      background:
+        radial-gradient(circle at 18% 12%, rgba(200,164,92,.22), transparent 42%),
+        radial-gradient(circle at 85% 88%, rgba(200,164,92,.12), transparent 40%),
+        linear-gradient(160deg,#0e1930 0%,var(--gn-navy) 52%,var(--gn-navy-2) 100%);
+    }
+    .login-card{background:#fff;}
+    .login-brand a{color:#fff;text-decoration:none;}
+    .login-brand a:hover{color:#fff;}
+    .login-back a{color:var(--gn-muted);text-decoration:none;}
+    .login-back a:hover{color:var(--gn-gold);}
+
+    /* ===== Dashboard ===== */
+    #loginView.d-none{display:none!important;}
+    #dashboardView{min-height:100vh;display:flex;flex-direction:column;}
+    #dashboardView.d-none{display:none!important;}
+    #dashboardView main{flex:1 0 auto;}
+    .admin-table thead th{
+      font-size:.75rem;
+      text-transform:uppercase;
+      letter-spacing:.5px;
+      color:var(--gn-muted);
+      font-weight:700;
+      white-space:nowrap;
+      border-bottom:1px solid #e9ecef;
+    }
+    .admin-table td{white-space:nowrap;}
+    .empty-state{max-width:360px;margin:0 auto;}
+    .empty-state i{font-size:2.75rem;color:var(--gn-gold);display:block;margin-bottom:.6rem;line-height:1;}
+    .admin-footer a{color:#d8dde8;text-decoration:none;}
+    .admin-footer a:hover{color:var(--gn-gold-2);}
+    .admin-tabs .nav-link{color:var(--gn-navy);font-weight:600;background:#fff;border:1px solid #e6e0d2;}
+    .admin-tabs .nav-link:hover{color:var(--gn-gold);border-color:var(--gn-gold);}
+    .admin-tabs .nav-link.active{background:var(--gn-navy);border-color:var(--gn-navy);color:#fff;}
+    .room-thumb{width:58px;height:44px;object-fit:cover;border-radius:.35rem;background:#eee;display:inline-flex;align-items:center;justify-content:center;}
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       1. HALAMAN LOGIN (FR-A01)
+  ============================================================ -->
+  <div id="loginView" class="auth-wrap min-vh-100 d-flex flex-column justify-content-center py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-sm-10 col-md-7 col-lg-5 col-xl-4">
+
+          <div class="text-center login-brand mb-4">
+            <a href="index.html" class="d-block h4 fw-bold mb-1">
+              <i class="bi bi-building brand-mark"></i>Hotel <span class="text-gold">Grand Nusantara</span>
+            </a>
+            <span class="small text-white-50">Admin Panel</span>
+          </div>
+
+          <div class="card login-card border-0 shadow-lg rounded-4">
+            <div class="card-body p-4 p-md-5">
+              <h1 class="h4 fw-bold mb-1">Masuk ke Dashboard</h1>
+              <p class="text-muted small mb-4">Gunakan akun admin untuk mengelola data pemesanan hotel.</p>
+
+              <!-- Pesan error autentikasi -->
+              <div id="loginAlert" class="alert alert-danger d-none py-2 small" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-1"></i><span id="loginAlertText">Email atau password salah.</span>
+              </div>
+
+              <form id="loginForm" novalidate>
+                <div class="mb-3">
+                  <label for="adminEmail" class="form-label">Email</label>
+                  <input type="email" class="form-control form-control-lg" id="adminEmail" placeholder="admin@grandnusantara.co.id" autocomplete="username" required>
+                  <div class="invalid-feedback">Masukkan alamat email yang valid.</div>
+                </div>
+                <div class="mb-4">
+                  <label for="adminPassword" class="form-label">Password</label>
+                  <input type="password" class="form-control form-control-lg" id="adminPassword" placeholder="Masukkan password" autocomplete="current-password" minlength="6" required>
+                  <div class="invalid-feedback">Password wajib diisi (minimal 6 karakter).</div>
+                </div>
+                <div class="d-grid">
+                  <button type="submit" id="loginBtn" class="btn btn-gold btn-lg"><i class="bi bi-box-arrow-in-right me-2"></i>Masuk</button>
+                </div>
+              </form>
+
+              <!-- Muncul jika firebase-config.js belum diisi -->
+              <div id="configAlert" class="alert alert-warning d-none small mt-4 mb-0" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-1"></i><strong>Firebase belum dikonfigurasi.</strong>
+                Isi <code>firebase-config.js</code> dengan kredensial project Anda, lalu muat ulang halaman ini.
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center mt-4 small login-back">
+            <a href="index.html"><i class="bi bi-arrow-left me-1"></i>Kembali ke situs</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       2. DASHBOARD — DATA PEMESANAN (FR-A05)
+  ============================================================ -->
+  <div id="dashboardView" class="d-none">
+
+    <!-- Navbar admin -->
+    <nav class="navbar navbar-expand bg-white sticky-top shadow-sm py-2">
+      <div class="container-xl">
+        <a class="navbar-brand fw-bold mb-0" href="index.html">
+          <i class="bi bi-building brand-mark"></i>Hotel <span class="text-gold">Grand Nusantara</span>
+          <span class="badge badge-admin ms-1 align-middle">Admin</span>
+        </a>
+        <div class="d-flex align-items-center gap-3 ms-auto">
+          <span class="small text-muted d-none d-sm-inline">
+            <i class="bi bi-person-circle me-1"></i><span id="adminEmailLabel">admin@grandnusantara.co.id</span>
+          </span>
+          <button type="button" id="logoutBtn" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-box-arrow-right me-1"></i>Logout
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="bg-cream py-4 py-lg-5">
+      <div class="container-xl">
+
+        <!-- Judul halaman -->
+        <div class="mb-4">
+          <span class="eyebrow">Admin CMS</span>
+          <h1 class="section-title h3 mb-1">Dashboard</h1>
+          <p class="text-muted small mb-0">Kelola konten landing page dan pantau data pemesanan tamu.</p>
+        </div>
+
+        <!-- Menu utama -->
+        <ul class="nav nav-pills admin-tabs gap-2 mb-4" id="adminTabs">
+          <li class="nav-item">
+            <button type="button" class="nav-link active" data-view="pesanan">
+              <i class="bi bi-inbox me-1"></i>Data Pemesanan
+              <span class="badge text-bg-light border ms-1" id="bookingCount">0</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link" data-view="kamar">
+              <i class="bi bi-door-open me-1"></i>Kelola Kamar
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link" data-view="promo">
+              <i class="bi bi-tag me-1"></i>Kelola Promo
+            </button>
+          </li>
+        </ul>
+
+        <!-- ===== View: Data Pemesanan ===== -->
+        <div id="viewPesanan">
+          <div class="mb-3">
+            <h2 class="h5 fw-bold mb-1">Data Pemesanan</h2>
+            <p class="text-muted small mb-0">Reservasi yang masuk dari form booking landing page.</p>
+          </div>
+
+        <!-- Tabel pemesanan (real-time dari Firestore) -->
+        <div class="card border-0 shadow-sm rounded-3">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 admin-table">
+              <thead class="table-light">
+                <tr>
+                  <th scope="col" class="text-center">No</th>
+                  <th scope="col">Nama Tamu</th>
+                  <th scope="col">No. HP</th>
+                  <th scope="col">Tipe Kamar</th>
+                  <th scope="col">Check-in</th>
+                  <th scope="col">Check-out</th>
+                  <th scope="col" class="text-center">Durasi</th>
+                  <th scope="col" class="text-end">Total Biaya</th>
+                  <th scope="col" class="text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody id="bookingTableBody">
+                <tr>
+                  <td colspan="9" class="text-center py-5 text-muted">
+                    <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Memuat data pemesanan...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-footer bg-white py-3">
+            <small class="text-muted" id="bookingInfo">Memuat data...</small>
+          </div>
+        </div>
+
+        <p class="small text-muted mt-3 mb-0">
+          <i class="bi bi-info-circle me-1"></i>Data pemesanan ditampilkan secara real-time dari Firestore. Status awal setiap pesanan adalah <strong>Pending</strong>.
+        </p>
+        </div><!-- /viewPesanan -->
+
+        <!-- ===== View: Kelola Kamar (FR-A03 / FR-A08) ===== -->
+        <div id="viewKamar" class="d-none">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+              <h2 class="h5 fw-bold mb-1">Kelola Kamar</h2>
+              <p class="text-muted small mb-0">Tambah, edit, atau hapus kamar. Perubahan tampil di landing page saat di-refresh.</p>
+            </div>
+            <button type="button" class="btn btn-gold btn-sm" id="btnTambahKamar">
+              <i class="bi bi-plus-lg me-1"></i>Tambah Kamar
+            </button>
+          </div>
+
+          <div id="kamarAlert" class="alert d-none py-2 small" role="alert"></div>
+
+          <div class="card border-0 shadow-sm rounded-3">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0 admin-table">
+                <thead class="table-light">
+                  <tr>
+                    <th scope="col" class="text-center">No</th>
+                    <th scope="col">Foto</th>
+                    <th scope="col">Nama Kamar</th>
+                    <th scope="col" class="text-end">Harga / Malam</th>
+                    <th scope="col" class="text-center">Ukuran</th>
+                    <th scope="col" class="text-center">Kapasitas</th>
+                    <th scope="col" class="text-center">Status</th>
+                    <th scope="col" class="text-center">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="kamarTableBody">
+                  <tr>
+                    <td colspan="8" class="text-center py-5 text-muted">
+                      <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Memuat data kamar...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card-footer bg-white py-3">
+              <small class="text-muted" id="kamarInfo">Memuat data...</small>
+            </div>
+          </div>
+
+          <p class="small text-muted mt-3 mb-0">
+            <i class="bi bi-info-circle me-1"></i>Harga kamar di sini menjadi acuan tarif pada form booking dan kalkulator di landing page.
+          </p>
+        </div><!-- /viewKamar -->
+
+        <!-- ===== View: Kelola Promo (FR-A04 / FR-A08) ===== -->
+        <div id="viewPromo" class="d-none">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+              <h2 class="h5 fw-bold mb-1">Kelola Promo</h2>
+              <p class="text-muted small mb-0">Atur promo &amp; paket yang tampil di landing page.</p>
+            </div>
+            <button type="button" class="btn btn-gold btn-sm" id="btnTambahPromo">
+              <i class="bi bi-plus-lg me-1"></i>Tambah Promo
+            </button>
+          </div>
+
+          <div id="promoAlert" class="alert d-none py-2 small" role="alert"></div>
+
+          <div class="card border-0 shadow-sm rounded-3">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0 admin-table">
+                <thead class="table-light">
+                  <tr>
+                    <th scope="col" class="text-center">No</th>
+                    <th scope="col">Gambar</th>
+                    <th scope="col">Judul Promo</th>
+                    <th scope="col">Badge</th>
+                    <th scope="col" class="text-end">Harga</th>
+                    <th scope="col">Periode</th>
+                    <th scope="col">Kamar Terkait</th>
+                    <th scope="col" class="text-center">Status</th>
+                    <th scope="col" class="text-center">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="promoTableBody">
+                  <tr>
+                    <td colspan="9" class="text-center py-5 text-muted">
+                      <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Memuat data promo...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card-footer bg-white py-3">
+              <small class="text-muted" id="promoInfo">Memuat data...</small>
+            </div>
+          </div>
+
+          <p class="small text-muted mt-3 mb-0">
+            <i class="bi bi-info-circle me-1"></i>Promo nonaktif tidak akan tampil di landing page. Perubahan tampil saat halaman pengunjung di-refresh.
+          </p>
+        </div><!-- /viewPromo -->
+
+      </div>
+    </main>
+
+    <!-- Footer admin -->
+    <footer class="admin-footer bg-navy text-white-50 small py-3">
+      <div class="container-xl d-flex flex-wrap justify-content-between gap-2">
+        <span>&copy; 2026 Hotel Grand Nusantara — Admin Panel</span>
+        <a href="index.html" target="_blank" rel="noopener">Lihat Landing Page <i class="bi bi-box-arrow-up-right"></i></a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Modal Tambah/Edit Kamar -->
+  <div class="modal fade" id="modalKamar" tabindex="-1" aria-labelledby="modalKamarLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow">
+        <form id="formKamar" novalidate>
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalKamarLabel">Tambah Kamar</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body">
+            <div id="formKamarAlert" class="alert alert-danger d-none py-2 small" role="alert"></div>
+            <input type="hidden" id="kamarId">
+
+            <div class="row g-3">
+              <div class="col-md-8">
+                <label for="kamarNama" class="form-label">Nama Kamar <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="kamarNama" maxlength="80" placeholder="Contoh: Deluxe Room" required>
+                <div class="invalid-feedback">Nama kamar wajib diisi.</div>
+              </div>
+              <div class="col-md-4">
+                <label for="kamarHarga" class="form-label">Harga / Malam <span class="text-danger">*</span></label>
+                <input type="number" class="form-control" id="kamarHarga" min="1000" step="1000" placeholder="450000" required>
+                <div class="invalid-feedback">Isi harga minimal Rp1.000.</div>
+              </div>
+              <div class="col-md-4">
+                <label for="kamarUkuran" class="form-label">Ukuran (m²)</label>
+                <input type="number" class="form-control" id="kamarUkuran" min="1" step="1" placeholder="32">
+              </div>
+              <div class="col-md-4">
+                <label for="kamarKapasitas" class="form-label">Kapasitas (tamu)</label>
+                <input type="number" class="form-control" id="kamarKapasitas" min="1" step="1" placeholder="2">
+              </div>
+              <div class="col-md-4">
+                <label for="kamarUrutan" class="form-label">Urutan Tampil</label>
+                <input type="number" class="form-control" id="kamarUrutan" min="0" step="1" placeholder="1">
+              </div>
+              <div class="col-12">
+                <label for="kamarFasilitas" class="form-label">Fasilitas</label>
+                <textarea class="form-control" id="kamarFasilitas" rows="4" placeholder="Satu fasilitas per baris, contoh:&#10;Kasur King/Queen&#10;AC &amp; TV 42&quot;&#10;Wi-Fi cepat"></textarea>
+                <div class="form-text">Tulis satu fasilitas per baris.</div>
+              </div>
+              <div class="col-12">
+                <label for="kamarGambar" class="form-label">URL Foto Kamar</label>
+                <input type="url" class="form-control" id="kamarGambar" placeholder="https://contoh.com/foto-kamar.jpg">
+                <div class="invalid-feedback">Masukkan URL yang valid (diawali http/https).</div>
+                <div class="form-text">Kosongkan untuk memakai gambar bawaan. Bisa memakai URL Firebase Storage atau Cloudinary.</div>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="kamarAktif" checked>
+                  <label class="form-check-label" for="kamarAktif">Tampilkan kamar ini di landing page</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-gold" id="btnSimpanKamar"><i class="bi bi-save me-1"></i>Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tambah/Edit Promo -->
+  <div class="modal fade" id="modalPromo" tabindex="-1" aria-labelledby="modalPromoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow">
+        <form id="formPromo" novalidate>
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalPromoLabel">Tambah Promo</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body">
+            <div id="formPromoAlert" class="alert alert-danger d-none py-2 small" role="alert"></div>
+            <input type="hidden" id="promoId">
+
+            <div class="row g-3">
+              <div class="col-md-8">
+                <label for="promoJudul" class="form-label">Judul Promo <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="promoJudul" maxlength="100" placeholder="Contoh: Staycation Package" required>
+                <div class="invalid-feedback">Judul promo wajib diisi.</div>
+              </div>
+              <div class="col-md-4">
+                <label for="promoBadge" class="form-label">Badge</label>
+                <input type="text" class="form-control" id="promoBadge" maxlength="30" placeholder="Terpopuler">
+                <div class="form-text">Label kecil di atas judul (opsional).</div>
+              </div>
+              <div class="col-md-4">
+                <label for="promoHarga" class="form-label">Harga Promo / Malam</label>
+                <input type="number" class="form-control" id="promoHarga" min="0" step="1000" placeholder="520000">
+                <div class="form-text">Kosongkan jika tidak menampilkan harga.</div>
+              </div>
+              <div class="col-md-4">
+                <label for="promoUrutan" class="form-label">Urutan Tampil</label>
+                <input type="number" class="form-control" id="promoUrutan" min="0" step="1" placeholder="1">
+              </div>
+              <div class="col-md-4">
+                <label for="promoAktif" class="form-label d-block">Status</label>
+                <div class="form-check form-switch mt-2">
+                  <input class="form-check-input" type="checkbox" id="promoAktif" checked>
+                  <label class="form-check-label" for="promoAktif">Tampilkan di landing page</label>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label for="promoPeriode" class="form-label">Masa Berlaku</label>
+                <input type="text" class="form-control" id="promoPeriode" maxlength="120" placeholder="Berlaku s.d. 31 Des 2026 · Min. 2 malam">
+              </div>
+              <div class="col-md-6">
+                <label for="promoKamar" class="form-label">Kamar Terkait</label>
+                <select class="form-select" id="promoKamar">
+                  <option value="">Tanpa kamar tertentu</option>
+                </select>
+                <div class="form-text">Tombol promo akan mengarah ke kamar ini.</div>
+              </div>
+              <div class="col-md-5">
+                <label for="promoTombol" class="form-label">Teks Tombol</label>
+                <input type="text" class="form-control" id="promoTombol" maxlength="40" placeholder="Pesan Paket">
+              </div>
+              <div class="col-md-7">
+                <label for="promoGambar" class="form-label">URL Foto Promo</label>
+                <input type="url" class="form-control" id="promoGambar" placeholder="https://contoh.com/foto-promo.jpg">
+                <div class="invalid-feedback">Masukkan URL yang valid (diawali http/https).</div>
+              </div>
+              <div class="col-12">
+                <label for="promoDeskripsi" class="form-label">Deskripsi</label>
+                <textarea class="form-control" id="promoDeskripsi" rows="3" maxlength="400" placeholder="Jelaskan keunggulan promo ini..."></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-gold" id="btnSimpanPromo"><i class="bi bi-save me-1"></i>Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Firebase (compat SDK) + konfigurasi -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+
+  <script>
+    // ============================================================
+    // Admin Panel — Firebase Auth + Firestore
+    // Login : Firebase Authentication (Email/Password)
+    // Data  : Firestore koleksi "bookings" (real-time)
+    // ============================================================
+    const loginView = document.getElementById('loginView');
+    const dashboardView = document.getElementById('dashboardView');
+    const loginForm = document.getElementById('loginForm');
+    const loginBtn = document.getElementById('loginBtn');
+    const emailEl = document.getElementById('adminEmail');
+    const passwordEl = document.getElementById('adminPassword');
+    const loginAlert = document.getElementById('loginAlert');
+    const loginAlertText = document.getElementById('loginAlertText');
+    const configAlert = document.getElementById('configAlert');
+    const emailLabel = document.getElementById('adminEmailLabel');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const bookingTableBody = document.getElementById('bookingTableBody');
+    const bookingCountEl = document.getElementById('bookingCount');
+    const bookingInfoEl = document.getElementById('bookingInfo');
+
+    const viewPesanan = document.getElementById('viewPesanan');
+    const viewKamar = document.getElementById('viewKamar');
+    const viewPromo = document.getElementById('viewPromo');
+    const tabMenu = Array.from(document.querySelectorAll('#adminTabs [data-view]'));
+    const kamarTableBody = document.getElementById('kamarTableBody');
+    const kamarInfoEl = document.getElementById('kamarInfo');
+    const kamarAlert = document.getElementById('kamarAlert');
+    const btnTambahKamar = document.getElementById('btnTambahKamar');
+    const formKamar = document.getElementById('formKamar');
+    const formKamarAlert = document.getElementById('formKamarAlert');
+    const btnSimpanKamar = document.getElementById('btnSimpanKamar');
+    const modalKamar = new bootstrap.Modal(document.getElementById('modalKamar'));
+    const teksTombolSimpanKamar = btnSimpanKamar.innerHTML;
+
+    const promoTableBody = document.getElementById('promoTableBody');
+    const promoInfoEl = document.getElementById('promoInfo');
+    const promoAlert = document.getElementById('promoAlert');
+    const btnTambahPromo = document.getElementById('btnTambahPromo');
+    const formPromo = document.getElementById('formPromo');
+    const formPromoAlert = document.getElementById('formPromoAlert');
+    const btnSimpanPromo = document.getElementById('btnSimpanPromo');
+    const modalPromo = new bootstrap.Modal(document.getElementById('modalPromo'));
+    const teksTombolSimpanPromo = btnSimpanPromo.innerHTML;
+
+    const firebaseSiap = !!(window.GN_FIREBASE_TERKONFIGURASI && window.gnAuth && window.gnDb);
+    const teksTombolLogin = loginBtn.innerHTML;
+    let unsubscribeBookings = null;
+    let unsubscribeKamar = null;
+    let unsubscribePromo = null;
+    let daftarKamarCache = [];
+    let daftarPromoCache = [];
+
+    // ======== Tampilan & pesan ========
+    function tampilkanDashboard(email) {
+      emailLabel.textContent = email || 'admin';
+      loginView.classList.add('d-none');
+      dashboardView.classList.remove('d-none');
+      document.title = 'Dashboard | Admin Hotel Grand Nusantara';
+      const hash = (window.location.hash || '').replace('#', '');
+      tampilkanView(hash === 'kamar' || hash === 'promo' ? hash : 'pesanan', false);
+      window.scrollTo(0, 0);
+    }
+
+    function tampilkanLogin() {
+      dashboardView.classList.add('d-none');
+      loginView.classList.remove('d-none');
+      document.title = 'Admin Panel | Hotel Grand Nusantara';
+    }
+
+    function tampilkanLoginAlert(tipe, teks) {
+      loginAlert.className = 'alert alert-' + tipe + ' py-2 small';
+      loginAlertText.textContent = teks;
+      loginAlert.classList.remove('d-none');
+    }
+
+    function pesanAuth(code) {
+      switch (code) {
+        case 'auth/invalid-email': return 'Format email tidak valid.';
+        case 'auth/user-disabled': return 'Akun admin ini dinonaktifkan.';
+        case 'auth/user-not-found':
+        case 'auth/wrong-password':
+        case 'auth/invalid-credential': return 'Email atau password salah.';
+        case 'auth/too-many-requests': return 'Terlalu banyak percobaan login. Silakan coba lagi nanti.';
+        case 'auth/network-request-failed': return 'Koneksi internet bermasalah. Periksa jaringan Anda.';
+        case 'auth/unauthorized-domain': return 'Domain situs ini belum diizinkan di Firebase Authentication.';
+        case 'auth/configuration-not-found': return 'Firebase Authentication belum diaktifkan. Buka Firebase Console > Authentication > Get started, lalu aktifkan Email/Password.';
+        case 'auth/api-key-not-valid':
+        case 'auth/invalid-api-key': return 'Konfigurasi Firebase tidak valid. Periksa firebase-config.js.';
+        case 'auth/operation-not-allowed': return 'Metode login Email/Password belum diaktifkan di Firebase.';
+        default: return 'Gagal masuk. Kode: ' + (code || 'tidak diketahui');
+      }
+    }
+
+    function setLoadingLogin(aktif) {
+      loginBtn.disabled = aktif;
+      loginBtn.innerHTML = aktif
+        ? '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Memeriksa...'
+        : teksTombolLogin;
+    }
+
+    // ======== Proteksi halaman (FR-A02) ========
+    if (!firebaseSiap) {
+      // firebase-config.js belum diisi atau SDK gagal dimuat
+      configAlert.classList.remove('d-none');
+      loginBtn.disabled = true;
+    } else {
+      window.gnAuth.onAuthStateChanged(function (user) {
+        if (user) {
+          tampilkanDashboard(user.email);
+          mulaiPantauBookings();
+          mulaiPantauKamar();
+          mulaiPantauPromo();
+        } else {
+          hentikanPantauBookings();
+          hentikanPantauKamar();
+          hentikanPantauPromo();
+          tampilkanLogin();
+        }
+      });
+    }
+
+    // ======== Login (FR-A01) ========
+    loginForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      loginAlert.classList.add('d-none');
+      this.classList.remove('was-validated');
+
+      // Validasi format email & password (wajib, email valid, min. 6 karakter)
+      if (!this.checkValidity()) {
+        this.classList.add('was-validated');
+        const firstInvalid = this.querySelector(':invalid');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      if (!firebaseSiap) {
+        tampilkanLoginAlert('danger', 'Firebase belum dikonfigurasi. Isi firebase-config.js terlebih dahulu.');
+        return;
+      }
+
+      const email = emailEl.value.trim();
+      const password = passwordEl.value;
+
+      setLoadingLogin(true);
+      try {
+        await window.gnAuth.signInWithEmailAndPassword(email, password);
+        loginForm.reset();
+        loginAlert.classList.add('d-none');
+      } catch (err) {
+        console.error('[Auth] Gagal login:', err);
+        tampilkanLoginAlert('danger', pesanAuth(err.code));
+        passwordEl.value = '';
+        passwordEl.focus();
+      } finally {
+        setLoadingLogin(false);
+      }
+    });
+
+    // Bersihkan pesan error saat admin mulai mengetik ulang
+    [emailEl, passwordEl].forEach(el => {
+      el.addEventListener('input', () => {
+        loginForm.classList.remove('was-validated');
+        loginAlert.classList.add('d-none');
+      });
+    });
+
+    // ======== Logout (FR-A07) ========
+    logoutBtn.addEventListener('click', async function () {
+      if (!firebaseSiap) {
+        tampilkanLogin();
+        return;
+      }
+      logoutBtn.disabled = true;
+      try {
+        await window.gnAuth.signOut();
+      } catch (err) {
+        console.error('[Auth] Gagal logout:', err);
+      } finally {
+        logoutBtn.disabled = false;
+      }
+    });
+
+    // ======== Data pemesanan real-time (FR-A05) ========
+    function hentikanPantauBookings() {
+      if (unsubscribeBookings) {
+        unsubscribeBookings();
+        unsubscribeBookings = null;
+      }
+    }
+
+    function mulaiPantauBookings() {
+      if (!window.gnDb) return;
+      hentikanPantauBookings();
+
+      bookingTableBody.innerHTML =
+        '<tr><td colspan="9" class="text-center py-5 text-muted">' +
+        '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>' +
+        'Memuat data pemesanan...</td></tr>';
+      bookingInfoEl.textContent = 'Memuat data...';
+
+      unsubscribeBookings = window.gnDb.collection('bookings')
+        .orderBy('createdAt', 'desc')
+        .onSnapshot(function (snapshot) {
+          const daftar = [];
+          snapshot.forEach(function (doc) {
+            daftar.push(Object.assign({ id: doc.id }, doc.data()));
+          });
+          renderBookings(daftar);
+        }, function (err) {
+          console.error('[Firestore] Gagal memuat bookings:', err);
+          hentikanPantauBookings();
+          bookingCountEl.textContent = '0';
+          bookingInfoEl.textContent = 'Gagal memuat data';
+          tampilkanTabelKosong(
+            'Gagal memuat data pemesanan',
+            'Pastikan Firestore Rules sudah dipasang dan akun admin punya akses baca. (' + (err.code || err.message) + ')'
+          );
+        });
+    }
+
+    function tampilkanTabelKosong(judul, keterangan) {
+      bookingTableBody.innerHTML = '';
+
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 9;
+      td.className = 'text-center py-5';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'empty-state';
+
+      const ikon = document.createElement('i');
+      ikon.className = 'bi bi-inbox';
+
+      const title = document.createElement('p');
+      title.className = 'fw-semibold mb-1';
+      title.textContent = judul;
+
+      const desc = document.createElement('p');
+      desc.className = 'small text-muted mb-0';
+      desc.textContent = keterangan;
+
+      wrap.appendChild(ikon);
+      wrap.appendChild(title);
+      wrap.appendChild(desc);
+      td.appendChild(wrap);
+      tr.appendChild(td);
+      bookingTableBody.appendChild(tr);
+    }
+
+    function renderBookings(daftar) {
+      bookingCountEl.textContent = daftar.length;
+      bookingInfoEl.textContent = 'Menampilkan ' + daftar.length + ' dari ' + daftar.length + ' pesanan';
+
+      if (!daftar.length) {
+        tampilkanTabelKosong(
+          'Belum ada data pemesanan',
+          'Pesanan dari form reservasi landing page akan tampil di sini secara otomatis.'
+        );
+        return;
+      }
+
+      bookingTableBody.innerHTML = '';
+      daftar.forEach(function (b, indeks) {
+        const tr = document.createElement('tr');
+
+        tr.appendChild(buatSel(String(indeks + 1), 'text-center text-muted'));
+        tr.appendChild(buatSel(b.nama || '-', 'fw-semibold'));
+        tr.appendChild(buatSel(b.kontak || '-'));
+        tr.appendChild(buatSel(b.kamar || '-'));
+        tr.appendChild(buatSel(formatTanggal(b.checkin)));
+        tr.appendChild(buatSel(formatTanggal(b.checkout)));
+
+        const durasi = b.durasi || hitungDurasi(b.checkin, b.checkout);
+        tr.appendChild(buatSel(durasi === '-' ? '-' : durasi + ' malam', 'text-center'));
+
+        const total = (typeof b.totalBiaya === 'number') ? formatRupiah(b.totalBiaya) : '-';
+        tr.appendChild(buatSel(total, 'text-end fw-semibold'));
+
+        const tdStatus = document.createElement('td');
+        tdStatus.className = 'text-center';
+        const badge = document.createElement('span');
+        const status = b.status || 'Pending';
+        badge.className = 'badge ' + kelasStatus(status);
+        badge.textContent = status;
+        tdStatus.appendChild(badge);
+        tr.appendChild(tdStatus);
+
+        bookingTableBody.appendChild(tr);
+      });
+    }
+
+    function buatSel(teks, kelas) {
+      const td = document.createElement('td');
+      if (kelas) td.className = kelas;
+      td.textContent = teks;
+      return td;
+    }
+
+    function formatTanggal(nilai) {
+      if (!nilai) return '-';
+      let d;
+      if (typeof nilai === 'string') {
+        d = new Date(nilai + 'T00:00:00');
+      } else if (typeof nilai.toDate === 'function') {
+        d = nilai.toDate();
+      } else if (typeof nilai.seconds === 'number') {
+        d = new Date(nilai.seconds * 1000);
+      } else {
+        d = new Date(nilai);
+      }
+      if (isNaN(d.getTime())) return String(nilai);
+      return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function hitungDurasi(checkin, checkout) {
+      if (!checkin || !checkout) return '-';
+      const masuk = new Date(checkin + 'T00:00:00');
+      const keluar = new Date(checkout + 'T00:00:00');
+      const malam = Math.round((keluar - masuk) / 86400000);
+      return Number.isFinite(malam) && malam > 0 ? malam : '-';
+    }
+
+    function formatRupiah(angka) {
+      return 'Rp' + Number(angka).toLocaleString('id-ID');
+    }
+
+    function kelasStatus(status) {
+      switch (String(status).toLowerCase()) {
+        case 'pending': return 'text-bg-warning';
+        case 'dikonfirmasi': return 'text-bg-info';
+        case 'selesai': return 'text-bg-success';
+        case 'batal': return 'text-bg-secondary';
+        default: return 'text-bg-light border';
+      }
+    }
+
+    // ======== Navigasi menu ========
+    function tampilkanView(nama, ubahHash) {
+      const tampilKamar = nama === 'kamar';
+      const tampilPromo = nama === 'promo';
+      viewPesanan.classList.toggle('d-none', tampilKamar || tampilPromo);
+      viewKamar.classList.toggle('d-none', !tampilKamar);
+      viewPromo.classList.toggle('d-none', !tampilPromo);
+      tabMenu.forEach(function (btn) {
+        btn.classList.toggle('active', btn.dataset.view === nama);
+      });
+      if (ubahHash) {
+        try {
+          history.replaceState(null, '', '#' + nama);
+        } catch (e) { /* abaikan (mis. file://) */ }
+      }
+    }
+
+    tabMenu.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        tampilkanView(btn.dataset.view, true);
+      });
+    });
+
+    // ======== Utilitas Kelola Kamar ========
+    function pesanFirestore(err) {
+      const code = (err && err.code) || '';
+      if (code === 'permission-denied') return 'Akses database ditolak. Pastikan Firestore Rules sudah dipasang dan akun Anda admin.';
+      if (code === 'unavailable') return 'Tidak dapat terhubung ke server. Periksa koneksi internet Anda.';
+      return (err && err.message) || 'Terjadi kesalahan tidak diketahui.';
+    }
+
+    function tampilkanKamarAlert(tipe, teks) {
+      kamarAlert.className = 'alert alert-' + tipe + ' py-2 small';
+      kamarAlert.textContent = teks;
+      kamarAlert.classList.remove('d-none');
+    }
+
+    function tampilkanFormKamarAlert(teks) {
+      formKamarAlert.textContent = teks;
+      formKamarAlert.classList.remove('d-none');
+    }
+
+    function hentikanPantauKamar() {
+      if (unsubscribeKamar) {
+        unsubscribeKamar();
+        unsubscribeKamar = null;
+      }
+    }
+
+    function mulaiPantauKamar() {
+      if (!window.gnDb) return;
+      hentikanPantauKamar();
+
+      kamarTableBody.innerHTML =
+        '<tr><td colspan="8" class="text-center py-5 text-muted">' +
+        '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>' +
+        'Memuat data kamar...</td></tr>';
+      kamarInfoEl.textContent = 'Memuat data...';
+
+      unsubscribeKamar = window.gnDb.collection('kamar').onSnapshot(function (snapshot) {
+        const daftar = [];
+        snapshot.forEach(function (doc) {
+          daftar.push(Object.assign({ id: doc.id }, doc.data()));
+        });
+        daftar.sort(function (a, b) {
+          const ua = Number(a.urutan) || 0;
+          const ub = Number(b.urutan) || 0;
+          if (ua !== ub) return ua - ub;
+          return String(a.nama || '').localeCompare(String(b.nama || ''));
+        });
+        daftarKamarCache = daftar;
+        renderKamar(daftar);
+      }, function (err) {
+        console.error('[Firestore] Gagal memuat kamar:', err);
+        hentikanPantauKamar();
+        kamarInfoEl.textContent = 'Gagal memuat data';
+        tampilkanKamarKosong(
+          'Gagal memuat data kamar',
+          'Pastikan Firestore Rules sudah dipasang. (' + pesanFirestore(err) + ')'
+        );
+      });
+    }
+
+    function tampilkanKamarKosong(judul, keterangan) {
+      kamarTableBody.innerHTML = '';
+
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 8;
+      td.className = 'text-center py-5';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'empty-state';
+
+      const ikon = document.createElement('i');
+      ikon.className = 'bi bi-door-closed';
+
+      const title = document.createElement('p');
+      title.className = 'fw-semibold mb-1';
+      title.textContent = judul;
+
+      const desc = document.createElement('p');
+      desc.className = 'small text-muted mb-0';
+      desc.textContent = keterangan;
+
+      wrap.appendChild(ikon);
+      wrap.appendChild(title);
+      wrap.appendChild(desc);
+      td.appendChild(wrap);
+      tr.appendChild(td);
+      kamarTableBody.appendChild(tr);
+    }
+
+    function buatThumbnail(gambar, nama) {
+      const td = document.createElement('td');
+
+      if (gambar) {
+        const img = document.createElement('img');
+        img.className = 'room-thumb';
+        img.src = gambar;
+        img.alt = 'Foto ' + (nama || 'kamar');
+        img.loading = 'lazy';
+        img.addEventListener('error', function () {
+          img.replaceWith(buatIkonThumbnail());
+        });
+        td.appendChild(img);
+      } else {
+        td.appendChild(buatIkonThumbnail());
+      }
+      return td;
+    }
+
+    function buatIkonThumbnail() {
+      const box = document.createElement('span');
+      box.className = 'room-thumb text-muted';
+      const i = document.createElement('i');
+      i.className = 'bi bi-image';
+      box.appendChild(i);
+      return box;
+    }
+
+    function buatTombolAksi(aksi, id, ikon, label, kelas) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-sm ' + kelas;
+      btn.dataset.aksi = aksi;
+      btn.dataset.id = id;
+      btn.title = label;
+      btn.setAttribute('aria-label', label);
+      const i = document.createElement('i');
+      i.className = 'bi ' + ikon;
+      btn.appendChild(i);
+      return btn;
+    }
+
+    function renderKamar(daftar) {
+      kamarInfoEl.textContent = 'Menampilkan ' + daftar.length + ' kamar';
+
+      if (!daftar.length) {
+        tampilkanKamarKosong(
+          'Belum ada data kamar',
+          'Klik tombol "Tambah Kamar" untuk membuat tipe kamar pertama. Data akan tampil di landing page.'
+        );
+        return;
+      }
+
+      kamarTableBody.innerHTML = '';
+      daftar.forEach(function (k, indeks) {
+        const tr = document.createElement('tr');
+
+        tr.appendChild(buatSel(String(indeks + 1), 'text-center text-muted'));
+        tr.appendChild(buatThumbnail(k.gambar, k.nama));
+        tr.appendChild(buatSel(k.nama || '-', 'fw-semibold'));
+        tr.appendChild(buatSel(formatRupiah(k.harga || 0), 'text-end fw-semibold'));
+        tr.appendChild(buatSel(Number(k.ukuran) > 0 ? k.ukuran + ' m²' : '-', 'text-center'));
+        tr.appendChild(buatSel(Number(k.kapasitas) > 0 ? k.kapasitas + ' tamu' : '-', 'text-center'));
+
+        const tdStatus = document.createElement('td');
+        tdStatus.className = 'text-center';
+        const aktif = k.aktif !== false;
+        const badge = document.createElement('span');
+        badge.className = 'badge ' + (aktif ? 'text-bg-success' : 'text-bg-secondary');
+        badge.textContent = aktif ? 'Aktif' : 'Nonaktif';
+        tdStatus.appendChild(badge);
+        tr.appendChild(tdStatus);
+
+        const tdAksi = document.createElement('td');
+        tdAksi.className = 'text-center text-nowrap';
+        const grup = document.createElement('div');
+        grup.className = 'd-inline-flex gap-1';
+        grup.appendChild(buatTombolAksi('edit', k.id, 'bi-pencil', 'Edit kamar ' + (k.nama || ''), 'btn-outline-secondary'));
+        grup.appendChild(buatTombolAksi('hapus', k.id, 'bi-trash', 'Hapus kamar ' + (k.nama || ''), 'btn-outline-danger'));
+        tdAksi.appendChild(grup);
+        tr.appendChild(tdAksi);
+
+        kamarTableBody.appendChild(tr);
+      });
+    }
+
+    // ======== Modal Tambah / Edit Kamar ========
+    function bukaFormKamar(id) {
+      formKamar.reset();
+      formKamar.classList.remove('was-validated');
+      formKamarAlert.classList.add('d-none');
+      document.getElementById('kamarId').value = '';
+      document.getElementById('kamarAktif').checked = true;
+
+      if (id) {
+        const kamar = daftarKamarCache.find(function (k) { return k.id === id; });
+        if (!kamar) {
+          tampilkanKamarAlert('danger', 'Data kamar tidak ditemukan. Muat ulang halaman lalu coba lagi.');
+          return;
+        }
+        document.getElementById('modalKamarLabel').textContent = 'Edit Kamar';
+        document.getElementById('kamarId').value = id;
+        document.getElementById('kamarNama').value = kamar.nama || '';
+        document.getElementById('kamarHarga').value = Number(kamar.harga) || '';
+        document.getElementById('kamarUkuran').value = Number(kamar.ukuran) || '';
+        document.getElementById('kamarKapasitas').value = Number(kamar.kapasitas) || '';
+        document.getElementById('kamarUrutan').value = kamar.urutan !== undefined ? kamar.urutan : '';
+        document.getElementById('kamarFasilitas').value = Array.isArray(kamar.fasilitas) ? kamar.fasilitas.join('\n') : '';
+        document.getElementById('kamarGambar').value = kamar.gambar || '';
+        document.getElementById('kamarAktif').checked = kamar.aktif !== false;
+      } else {
+        document.getElementById('modalKamarLabel').textContent = 'Tambah Kamar';
+        const urutanBaru = daftarKamarCache.reduce(function (maks, k) {
+          return Math.max(maks, Number(k.urutan) || 0);
+        }, 0) + 1;
+        document.getElementById('kamarUrutan').value = urutanBaru;
+      }
+
+      modalKamar.show();
+    }
+
+    btnTambahKamar.addEventListener('click', function () {
+      bukaFormKamar(null);
+    });
+
+    kamarTableBody.addEventListener('click', function (e) {
+      const btn = e.target.closest('button[data-aksi]');
+      if (!btn) return;
+      if (btn.dataset.aksi === 'edit') bukaFormKamar(btn.dataset.id);
+      if (btn.dataset.aksi === 'hapus') hapusKamar(btn.dataset.id);
+    });
+
+    formKamar.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      formKamarAlert.classList.add('d-none');
+      this.classList.remove('was-validated');
+
+      if (!this.checkValidity()) {
+        this.classList.add('was-validated');
+        const firstInvalid = this.querySelector(':invalid');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      if (!window.gnDb) {
+        tampilkanFormKamarAlert('Firebase belum siap. Muat ulang halaman.');
+        return;
+      }
+
+      const id = document.getElementById('kamarId').value;
+      const nama = document.getElementById('kamarNama').value.trim();
+      const namaBaru = nama.toLowerCase();
+
+      const duplikat = daftarKamarCache.some(function (k) {
+        return k.id !== id && String(k.nama || '').trim().toLowerCase() === namaBaru;
+      });
+      if (duplikat) {
+        tampilkanFormKamarAlert('Nama kamar "' + nama + '" sudah digunakan. Gunakan nama lain.');
+        return;
+      }
+
+      const fasilitas = document.getElementById('kamarFasilitas').value
+        .split(/\r?\n/)
+        .map(function (f) { return f.trim(); })
+        .filter(function (f) { return f.length > 0; });
+
+      const data = {
+        nama: nama,
+        harga: Number(document.getElementById('kamarHarga').value) || 0,
+        ukuran: Number(document.getElementById('kamarUkuran').value) || 0,
+        kapasitas: Number(document.getElementById('kamarKapasitas').value) || 0,
+        urutan: Number(document.getElementById('kamarUrutan').value) || 0,
+        fasilitas: fasilitas,
+        gambar: document.getElementById('kamarGambar').value.trim(),
+        aktif: document.getElementById('kamarAktif').checked,
+        diperbaruiPada: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      btnSimpanKamar.disabled = true;
+      btnSimpanKamar.innerHTML =
+        '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Menyimpan...';
+
+      try {
+        if (id) {
+          await window.gnDb.collection('kamar').doc(id).update(data);
+        } else {
+          await window.gnDb.collection('kamar').add(data);
+        }
+        modalKamar.hide();
+        tampilkanKamarAlert(
+          'success',
+          (id ? 'Kamar berhasil diperbarui: ' : 'Kamar baru berhasil ditambahkan: ') + nama +
+          '. Perubahan tampil di landing page saat di-refresh.'
+        );
+      } catch (err) {
+        console.error('[Firestore] Gagal menyimpan kamar:', err);
+        tampilkanFormKamarAlert('Gagal menyimpan kamar. ' + pesanFirestore(err));
+      } finally {
+        btnSimpanKamar.disabled = false;
+        btnSimpanKamar.innerHTML = teksTombolSimpanKamar;
+      }
+    });
+
+    async function hapusKamar(id) {
+      const kamar = daftarKamarCache.find(function (k) { return k.id === id; });
+      if (!kamar) return;
+
+      const nama = kamar.nama || 'kamar ini';
+      if (!window.confirm('Hapus "' + nama + '" dari daftar kamar? Tindakan ini tidak dapat dibatalkan.')) {
+        return;
+      }
+
+      try {
+        await window.gnDb.collection('kamar').doc(id).delete();
+        tampilkanKamarAlert('success', 'Kamar "' + nama + '" berhasil dihapus.');
+      } catch (err) {
+        console.error('[Firestore] Gagal menghapus kamar:', err);
+        tampilkanKamarAlert('danger', 'Gagal menghapus kamar. ' + pesanFirestore(err));
+      }
+    }
+
+    // ======== Kelola Promo (FR-A04 / FR-A08) ========
+    function tampilkanPromoAlert(tipe, teks) {
+      promoAlert.className = 'alert alert-' + tipe + ' py-2 small';
+      promoAlert.textContent = teks;
+      promoAlert.classList.remove('d-none');
+    }
+
+    function tampilkanFormPromoAlert(teks) {
+      formPromoAlert.textContent = teks;
+      formPromoAlert.classList.remove('d-none');
+    }
+
+    function hentikanPantauPromo() {
+      if (unsubscribePromo) {
+        unsubscribePromo();
+        unsubscribePromo = null;
+      }
+    }
+
+    function mulaiPantauPromo() {
+      if (!window.gnDb) return;
+      hentikanPantauPromo();
+
+      promoTableBody.innerHTML =
+        '<tr><td colspan="9" class="text-center py-5 text-muted">' +
+        '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>' +
+        'Memuat data promo...</td></tr>';
+      promoInfoEl.textContent = 'Memuat data...';
+
+      unsubscribePromo = window.gnDb.collection('promo').onSnapshot(function (snapshot) {
+        const daftar = [];
+        snapshot.forEach(function (doc) {
+          daftar.push(Object.assign({ id: doc.id }, doc.data()));
+        });
+        daftar.sort(function (a, b) {
+          const ua = Number(a.urutan) || 0;
+          const ub = Number(b.urutan) || 0;
+          if (ua !== ub) return ua - ub;
+          return String(a.judul || '').localeCompare(String(b.judul || ''));
+        });
+        daftarPromoCache = daftar;
+        renderPromoAdmin(daftar);
+      }, function (err) {
+        console.error('[Firestore] Gagal memuat promo:', err);
+        hentikanPantauPromo();
+        promoInfoEl.textContent = 'Gagal memuat data';
+        tampilkanPromoKosong(
+          'Gagal memuat data promo',
+          'Pastikan Firestore Rules sudah dipasang. (' + pesanFirestore(err) + ')'
+        );
+      });
+    }
+
+    function tampilkanPromoKosong(judul, keterangan) {
+      promoTableBody.innerHTML = '';
+
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 9;
+      td.className = 'text-center py-5';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'empty-state';
+
+      const ikon = document.createElement('i');
+      ikon.className = 'bi bi-tag';
+
+      const title = document.createElement('p');
+      title.className = 'fw-semibold mb-1';
+      title.textContent = judul;
+
+      const desc = document.createElement('p');
+      desc.className = 'small text-muted mb-0';
+      desc.textContent = keterangan;
+
+      wrap.appendChild(ikon);
+      wrap.appendChild(title);
+      wrap.appendChild(desc);
+      td.appendChild(wrap);
+      tr.appendChild(td);
+      promoTableBody.appendChild(tr);
+    }
+
+    function renderPromoAdmin(daftar) {
+      promoInfoEl.textContent = 'Menampilkan ' + daftar.length + ' promo';
+
+      if (!daftar.length) {
+        tampilkanPromoKosong(
+          'Belum ada data promo',
+          'Klik tombol "Tambah Promo" untuk membuat promo pertama. Promo aktif akan tampil di landing page.'
+        );
+        return;
+      }
+
+      promoTableBody.innerHTML = '';
+      daftar.forEach(function (p, indeks) {
+        const tr = document.createElement('tr');
+
+        tr.appendChild(buatSel(String(indeks + 1), 'text-center text-muted'));
+        tr.appendChild(buatThumbnail(p.gambar, p.judul));
+        tr.appendChild(buatSel(p.judul || '-', 'fw-semibold'));
+        tr.appendChild(buatSel(p.badge || '-', 'small'));
+        tr.appendChild(buatSel(Number(p.harga) > 0 ? formatRupiah(p.harga) : '-', 'text-end fw-semibold'));
+        tr.appendChild(buatSel(p.periode || '-', 'small text-muted'));
+        tr.appendChild(buatSel(p.kamar || '-', 'small'));
+
+        const tdStatus = document.createElement('td');
+        tdStatus.className = 'text-center';
+        const aktif = p.aktif !== false;
+        const badge = document.createElement('span');
+        badge.className = 'badge ' + (aktif ? 'text-bg-success' : 'text-bg-secondary');
+        badge.textContent = aktif ? 'Aktif' : 'Nonaktif';
+        tdStatus.appendChild(badge);
+        tr.appendChild(tdStatus);
+
+        const tdAksi = document.createElement('td');
+        tdAksi.className = 'text-center text-nowrap';
+        const grup = document.createElement('div');
+        grup.className = 'd-inline-flex gap-1';
+        grup.appendChild(buatTombolAksi('edit', p.id, 'bi-pencil', 'Edit promo ' + (p.judul || ''), 'btn-outline-secondary'));
+        grup.appendChild(buatTombolAksi('hapus', p.id, 'bi-trash', 'Hapus promo ' + (p.judul || ''), 'btn-outline-danger'));
+        tdAksi.appendChild(grup);
+        tr.appendChild(tdAksi);
+
+        promoTableBody.appendChild(tr);
+      });
+    }
+
+    function isiPilihanKamarPromo(nilaiTerpilih) {
+      const select = document.getElementById('promoKamar');
+      select.innerHTML = '';
+
+      const kosong = document.createElement('option');
+      kosong.value = '';
+      kosong.textContent = 'Tanpa kamar tertentu';
+      select.appendChild(kosong);
+
+      daftarKamarCache.forEach(function (k) {
+        const opsi = document.createElement('option');
+        opsi.value = k.nama;
+        opsi.textContent = k.nama + (Number(k.harga) > 0 ? ' — ' + formatRupiah(k.harga) : '');
+        select.appendChild(opsi);
+      });
+
+      if (nilaiTerpilih && !daftarKamarCache.some(function (k) { return k.nama === nilaiTerpilih; })) {
+        const opsiLama = document.createElement('option');
+        opsiLama.value = nilaiTerpilih;
+        opsiLama.textContent = nilaiTerpilih + ' (tidak ditemukan di daftar kamar)';
+        select.appendChild(opsiLama);
+      }
+
+      select.value = nilaiTerpilih || '';
+    }
+
+    function bukaFormPromo(id) {
+      formPromo.reset();
+      formPromo.classList.remove('was-validated');
+      formPromoAlert.classList.add('d-none');
+      document.getElementById('promoId').value = '';
+      document.getElementById('promoAktif').checked = true;
+
+      let nilaiKamar = '';
+
+      if (id) {
+        const promo = daftarPromoCache.find(function (p) { return p.id === id; });
+        if (!promo) {
+          tampilkanPromoAlert('danger', 'Data promo tidak ditemukan. Muat ulang halaman lalu coba lagi.');
+          return;
+        }
+        document.getElementById('modalPromoLabel').textContent = 'Edit Promo';
+        document.getElementById('promoId').value = id;
+        document.getElementById('promoJudul').value = promo.judul || '';
+        document.getElementById('promoBadge').value = promo.badge || '';
+        document.getElementById('promoHarga').value = Number(promo.harga) > 0 ? Number(promo.harga) : '';
+        document.getElementById('promoPeriode').value = promo.periode || '';
+        document.getElementById('promoTombol').value = promo.tombol || '';
+        document.getElementById('promoDeskripsi').value = promo.deskripsi || '';
+        document.getElementById('promoGambar').value = promo.gambar || '';
+        document.getElementById('promoUrutan').value = promo.urutan !== undefined ? promo.urutan : '';
+        document.getElementById('promoAktif').checked = promo.aktif !== false;
+        nilaiKamar = promo.kamar || '';
+      } else {
+        document.getElementById('modalPromoLabel').textContent = 'Tambah Promo';
+        const urutanBaru = daftarPromoCache.reduce(function (maks, p) {
+          return Math.max(maks, Number(p.urutan) || 0);
+        }, 0) + 1;
+        document.getElementById('promoUrutan').value = urutanBaru;
+      }
+
+      isiPilihanKamarPromo(nilaiKamar);
+      modalPromo.show();
+    }
+
+    btnTambahPromo.addEventListener('click', function () {
+      bukaFormPromo(null);
+    });
+
+    promoTableBody.addEventListener('click', function (e) {
+      const btn = e.target.closest('button[data-aksi]');
+      if (!btn) return;
+      if (btn.dataset.aksi === 'edit') bukaFormPromo(btn.dataset.id);
+      if (btn.dataset.aksi === 'hapus') hapusPromo(btn.dataset.id);
+    });
+
+    formPromo.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      formPromoAlert.classList.add('d-none');
+      this.classList.remove('was-validated');
+
+      if (!this.checkValidity()) {
+        this.classList.add('was-validated');
+        const firstInvalid = this.querySelector(':invalid');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      if (!window.gnDb) {
+        tampilkanFormPromoAlert('Firebase belum siap. Muat ulang halaman.');
+        return;
+      }
+
+      const id = document.getElementById('promoId').value;
+      const judul = document.getElementById('promoJudul').value.trim();
+
+      const duplikat = daftarPromoCache.some(function (p) {
+        return p.id !== id && String(p.judul || '').trim().toLowerCase() === judul.toLowerCase();
+      });
+      if (duplikat) {
+        tampilkanFormPromoAlert('Judul promo "' + judul + '" sudah digunakan. Gunakan judul lain.');
+        return;
+      }
+
+      const data = {
+        judul: judul,
+        badge: document.getElementById('promoBadge').value.trim(),
+        harga: Number(document.getElementById('promoHarga').value) || 0,
+        periode: document.getElementById('promoPeriode').value.trim(),
+        kamar: document.getElementById('promoKamar').value,
+        tombol: document.getElementById('promoTombol').value.trim(),
+        deskripsi: document.getElementById('promoDeskripsi').value.trim(),
+        gambar: document.getElementById('promoGambar').value.trim(),
+        urutan: Number(document.getElementById('promoUrutan').value) || 0,
+        aktif: document.getElementById('promoAktif').checked,
+        diperbaruiPada: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      btnSimpanPromo.disabled = true;
+      btnSimpanPromo.innerHTML =
+        '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Menyimpan...';
+
+      try {
+        if (id) {
+          await window.gnDb.collection('promo').doc(id).update(data);
+        } else {
+          await window.gnDb.collection('promo').add(data);
+        }
+        modalPromo.hide();
+        tampilkanPromoAlert(
+          'success',
+          (id ? 'Promo berhasil diperbarui: ' : 'Promo baru berhasil ditambahkan: ') + judul +
+          '. Perubahan tampil di landing page saat di-refresh.'
+        );
+      } catch (err) {
+        console.error('[Firestore] Gagal menyimpan promo:', err);
+        tampilkanFormPromoAlert('Gagal menyimpan promo. ' + pesanFirestore(err));
+      } finally {
+        btnSimpanPromo.disabled = false;
+        btnSimpanPromo.innerHTML = teksTombolSimpanPromo;
+      }
+    });
+
+    async function hapusPromo(id) {
+      const promo = daftarPromoCache.find(function (p) { return p.id === id; });
+      if (!promo) return;
+
+      const judul = promo.judul || 'promo ini';
+      if (!window.confirm('Hapus promo "' + judul + '"? Tindakan ini tidak dapat dibatalkan.')) {
+        return;
+      }
+
+      try {
+        await window.gnDb.collection('promo').doc(id).delete();
+        tampilkanPromoAlert('success', 'Promo "' + judul + '" berhasil dihapus.');
+      } catch (err) {
+        console.error('[Firestore] Gagal menghapus promo:', err);
+        tampilkanPromoAlert('danger', 'Gagal menghapus promo. ' + pesanFirestore(err));
+      }
+    }
+  </script>
+</body>
+</html>

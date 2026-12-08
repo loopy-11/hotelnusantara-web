@@ -1,0 +1,60 @@
+rules_version = '2';
+
+// ============================================================
+// Aturan keamanan Firestore — Hotel Grand Nusantara
+// ------------------------------------------------------------
+// Cara deploy:
+//   1. Firebase Console > Firestore Database > tab "Rules".
+//   2. Tempel isi file ini lalu klik "Publish".
+//   ( atau: firebase deploy --only firestore:rules )
+//
+// Koleksi "bookings":
+//   - Siapa pun (tamu) boleh MEMBUAT pesanan baru,
+//     tetapi status wajib "Pending".
+//   - Hanya admin yang sudah login (Firebase Auth)
+//     yang boleh membaca, mengubah, dan menghapus.
+//
+// Koleksi "kamar" dan "promo":
+//   - Siapa pun boleh MEMBACA (dibutuhkan landing page).
+//   - Hanya admin yang sudah login yang boleh menulis
+//     (tambah / ubah / hapus dari dashboard).
+// ============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /bookings/{bookingId} {
+
+      allow create: if
+        request.resource.data.nama is string &&
+        request.resource.data.nama.size() > 0 &&
+        request.resource.data.nama.size() <= 100 &&
+        request.resource.data.kontak is string &&
+        request.resource.data.kontak.size() >= 8 &&
+        request.resource.data.kontak.size() <= 20 &&
+        request.resource.data.email is string &&
+        request.resource.data.kamar is string &&
+        request.resource.data.checkin is string &&
+        request.resource.data.checkout is string &&
+        request.resource.data.status == 'Pending';
+
+      allow read, update, delete: if request.auth != null;
+    }
+
+    // Konten landing page: bisa dibaca publik, hanya admin yang menulis.
+    match /kamar/{kamarId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null;
+    }
+
+    match /promo/{promoId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null;
+    }
+
+    // Tolak akses ke semua koleksi lain secara default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
